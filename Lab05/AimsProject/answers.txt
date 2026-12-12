@@ -1,0 +1,32 @@
+4. Phương thức toString()
+Câu hỏi: Kiểu trả về của phương thức toString() nên là gì?
+Trả lời:
+Kiểu trả về của phương thức toString() bắt buộc phải là String, vì phương thức này ghi đè (override) phương thức public String toString() được kế thừa từ lớp gốc java.lang.Object.
+
+15. Phương thức equals
+Câu hỏi: Điều gì xảy ra nếu đối tượng Object truyền vào không phải là một thực thể (instance) của Media?
+Trả lời:
+Nếu ép kiểu trực tiếp tham số sang (Media) mà không kiểm tra kiểu dữ liệu trước, chương trình sẽ ném ra ngoại lệ ClassCastException tại thời điểm chạy (hoặc NullPointerException nếu đối tượng truyền vào là null).
+Để tránh lỗi này, cần kiểm tra điều kiện "if (!(o instanceof Media)) return false;" trước khi ép kiểu sang Media và so sánh thuộc tính title.
+
+16. Tính đa hình với toString()
+Câu hỏi: Quan sát và giải thích kết quả khi duyệt qua danh sách List<Media> và gọi m.toString().
+Trả lời:
+Mặc dù danh sách được khai báo là List<Media> và biến lặp m có kiểu tham chiếu là Media, khi gọi m.toString(), Java vẫn thực thi đúng phiên bản toString() đã được ghi đè của đối tượng thực tế (CompactDisc, DigitalVideoDisc hoặc Book).
+Hiện tượng này xảy ra nhờ Tính đa hình (Polymorphism) và cơ chế liên kết động (Dynamic Binding / Late Binding): máy ảo Java (JVM) sẽ xác định phương thức được gọi dựa trên kiểu thực tế của đối tượng tại thời điểm chạy (runtime) thay vì kiểu khai báo của biến tham chiếu.
+
+17. Sắp xếp Media trong Cart (Comparable và Comparator)
+1. Lớp nào nên thực thi (implement) interface Comparable?
+-> Lớp Media nên thực thi interface Comparable<Media>.
+
+2. Cài đặt phương thức compareTo() trong lớp đó như thế nào?
+-> Ghi đè phương thức public int compareTo(Media other) bên trong lớp Media. Trước tiên so sánh tiêu chí ưu tiên (ví dụ so sánh tiêu đề theo thứ tự bảng chữ cái bằng this.title.compareToIgnoreCase(other.getTitle())). Nếu hai tiêu đề giống nhau (kết quả bằng 0), tiếp tục so sánh theo tiêu chí phụ là giá tiền giảm dần bằng Float.compare(other.getCost(), this.cost).
+
+3. Có thể có đồng thời hai quy tắc sắp xếp (theo tiêu đề rồi giá, và theo giá rồi tiêu đề) nếu chỉ dùng Comparable không?
+-> Không thể. Mỗi lớp chỉ có thể định nghĩa duy nhất một phương thức compareTo() (tương ứng với một thứ tự sắp xếp tự nhiên duy nhất). Để hỗ trợ đồng thời nhiều tiêu chí sắp xếp khác nhau, ta phải sử dụng interface Comparator.
+
+4. Giả sử DigitalVideoDisc có quy tắc sắp xếp riêng (theo tiêu đề, sau đó đến độ dài giảm dần, rồi đến giá), cần sửa code như thế nào?
+-> Ghi đè lại phương thức compareTo(Media other) ngay trong lớp DigitalVideoDisc:
+   - Kiểm tra điều kiện if (other instanceof DigitalVideoDisc).
+   - Nếu đúng, ép kiểu other sang DigitalVideoDisc rồi so sánh lần lượt theo: title -> length giảm dần -> cost.
+   - Nếu không phải DVD (so sánh với loại Media khác), gọi lại super.compareTo(other) để dùng quy tắc mặc định của lớp cha Media.
