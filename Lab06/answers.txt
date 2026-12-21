@@ -1,0 +1,27 @@
+Mục 1.3: So sánh các thành phần giữa Swing và AWT
+
+1. So sánh các container cấp cao nhất (Top-level containers) trong Swing và AWT:
+- Trong AWT: Các container cấp cao nhất là Frame, Dialog và Applet (đây là các thành phần heavyweight - phụ thuộc vào hệ điều hành). Các component có thể được thêm trực tiếp lên top-level container (ví dụ: gọi trực tiếp add(component) trên Frame).
+- Trong Swing: Các container cấp cao nhất tương ứng là JFrame, JDialog và JApplet (kế thừa từ các lớp AWT tương ứng). Điểm khác biệt quan trọng là các thành phần Swing (JComponent) là thành phần lightweight nên không thêm trực tiếp lên top-level container mà phải thêm vào Content Pane (một đối tượng java.awt.Container) lấy thông qua phương thức getContentPane() (ví dụ: Container cp = getContentPane(); cp.add(component);).
+
+2. So sánh tên lớp của các thành phần (Components) trong AWT và Swing:
+- Tên lớp của các thành phần trong Swing thường bắt đầu bằng tiền tố "J" so với tên lớp tương ứng trong AWT.
+- Các lớp của AWT nằm trong gói java.awt, còn các lớp của Swing nằm trong gói javax.swing.
+- Ví dụ tương ứng:
+  + Frame     -> JFrame
+  + Dialog    -> JDialog
+  + Applet    -> JApplet
+  + Panel     -> JPanel
+  + Label     -> JLabel
+  + TextField -> JTextField
+  + TextArea  -> JTextArea
+  + Button    -> JButton
+
+3. So sánh cơ chế xử lý sự kiện (Event-handling) giữa ứng dụng Swing và AWT:
+- Cả AWT và Swing đều sử dụng chung một mô hình ủy quyền xử lý sự kiện (delegation event-handling model) từ gói java.awt.event (như ActionListener, ActionEvent, addActionListener(), actionPerformed()).
+- Như trong hai bài thực hành AWTAccumulator và SwingAccumulator, đoạn mã của lớp lắng nghe nội bộ TFInputListener và phương thức actionPerformed() là hoàn toàn giống nhau.
+- Ngoài ra, Swing còn mở rộng và cung cấp thêm một số lớp sự kiện và listener riêng trong gói javax.swing.event để phục vụ các thành phần nâng cao của Swing.
+
+4. So sánh giao diện hiển thị (Appearance / Look and Feel):
+- AWT (Heavyweight): Sử dụng trực tiếp các thành phần giao diện gốc (native GUI peers) của hệ điều hành bên dưới. Do đó, giao diện ứng dụng AWT mang phong cách mặc định của hệ điều hành và sẽ trông khác nhau khi chạy trên Windows, macOS hay Linux; khả năng tùy biến giao diện cũng hạn chế hơn.
+- Swing (Lightweight): Được viết hoàn toàn bằng Java và tự vẽ lên màn hình thay vì phụ thuộc vào widget của hệ điều hành. Nhờ cơ chế Pluggable Look and Feel (PLAF), ứng dụng Swing có giao diện đồng nhất trên mọi nền tảng, trông hiện đại hơn, mượt mà hơn và dễ dàng tùy biến (viền, phông chữ, màu sắc, bố cục).
