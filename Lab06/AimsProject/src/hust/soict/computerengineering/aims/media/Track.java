@@ -1,5 +1,7 @@
 package hust.soict.computerengineering.aims.media;
 
+import hust.soict.computerengineering.aims.exception.PlayerException;
+
 public class Track implements Playable {
     private String title;
     private int length;
@@ -18,13 +20,15 @@ public class Track implements Playable {
     }
 
     @Override
-    public void play() {
-        if (this.length <= 0) {
-            System.out.println("Cannot play track: " + this.title + " (invalid length)");
-            return;
+    public void play() throws PlayerException {
+        if (this.getLength() > 0) {
+            System.out.println("Playing: " + this.getTitle());
+            System.out.println("Length: " + this.getLength());
+        } else {
+        	System.err.println("ERROR: Media length is non-positive!");
+        	throw new PlayerException("ERROR: Media length is non-positive!");
+
         }
-        System.out.println("Playing track: " + this.title);
-        System.out.println("Track length: " + this.length);
     }
 
     @Override

@@ -1,10 +1,11 @@
 package hust.soict.computerengineering.test.cart;
 
 import hust.soict.computerengineering.aims.cart.Cart;
+import hust.soict.computerengineering.aims.exception.LimitExceededException;
 import hust.soict.computerengineering.aims.media.DigitalVideoDisc;
 
 public class CartTest {
-    public static void main(String[] args) {
+	public static void main(String[] args) throws LimitExceededException {
         Cart cart = new Cart();
         DigitalVideoDisc dvd1 = new DigitalVideoDisc("The Lion King", "Animation", "Roger Allers", 87, 19.95f);
         cart.addMedia(dvd1);
