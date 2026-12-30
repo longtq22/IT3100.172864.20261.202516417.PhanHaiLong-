@@ -1,18 +1,8 @@
 package hust.soict.computerengineering.aims;
 
 import java.util.Scanner;
-
-import javax.swing.JOptionPane;
-
 import hust.soict.computerengineering.aims.cart.Cart;
-import hust.soict.computerengineering.aims.exception.LimitExceededException;
-import hust.soict.computerengineering.aims.exception.PlayerException;
-import hust.soict.computerengineering.aims.media.Book;
-import hust.soict.computerengineering.aims.media.CompactDisc;
-import hust.soict.computerengineering.aims.media.DigitalVideoDisc;
-import hust.soict.computerengineering.aims.media.Media;
-import hust.soict.computerengineering.aims.media.Playable;
-import hust.soict.computerengineering.aims.media.Track;
+import hust.soict.computerengineering.aims.media.*;
 import hust.soict.computerengineering.aims.store.Store;
 
 public class Aims {
@@ -125,12 +115,7 @@ public class Aims {
                     System.out.print("Enter media title to add to cart: ");
                     Media m2 = store.searchByTitle(sc.nextLine());
                     if (m2 != null) {
-                        try {
-							cart.addMedia(m2);
-						} catch (LimitExceededException e) {
-							// TODO Auto-generated catch block
-							e.printStackTrace();
-						}
+                        cart.addMedia(m2);
                         if (m2 instanceof DigitalVideoDisc) {
                             System.out.println("Number of DVDs in cart: " + cart.countDVDs());
                         }
@@ -142,14 +127,7 @@ public class Aims {
                     System.out.print("Enter media title to play: ");
                     Media m3 = store.searchByTitle(sc.nextLine());
                     if (m3 instanceof Playable) {
-                        try {
-							((Playable) m3).play();
-                        } catch (PlayerException e) {
-                            System.err.println(e.getMessage());
-                            System.err.println(e.toString());
-                            e.printStackTrace();
-                            JOptionPane.showMessageDialog(null, e.getMessage(), "Illegal Media Length", JOptionPane.ERROR_MESSAGE);
-                        }
+                        ((Playable) m3).play();
                     } else {
                         System.out.println("Media not found or cannot be played!");
                     }
@@ -172,24 +150,11 @@ public class Aims {
             choice = Integer.parseInt(sc.nextLine());
             switch (choice) {
                 case 1:
-				try {
-					cart.addMedia(m);
-				} catch (LimitExceededException e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
-				}
+                    cart.addMedia(m);
                     break;
                 case 2:
                     if (m instanceof Playable) {
-                        try {
-							((Playable) m).play();
-                        } catch (PlayerException e) {
-                            System.err.println(e.getMessage());
-                            System.err.println(e.toString());
-                            e.printStackTrace();
-                            JOptionPane.showMessageDialog(null, e.getMessage(), "Illegal Media Length", JOptionPane.ERROR_MESSAGE);
-                        }
-
+                        ((Playable) m).play();
                     } else {
                         System.out.println("This media cannot be played!");
                     }
@@ -263,14 +228,7 @@ public class Aims {
                     System.out.print("Enter media title to play: ");
                     Media mPlay = cart.searchByTitle(sc.nextLine());
                     if (mPlay instanceof Playable) {
-                        try {
-							((Playable) mPlay).play();
-                        } catch (PlayerException e) {
-                            System.err.println(e.getMessage());
-                            System.err.println(e.toString());
-                            e.printStackTrace();
-                            JOptionPane.showMessageDialog(null, e.getMessage(), "Illegal Media Length", JOptionPane.ERROR_MESSAGE);
-                        }
+                        ((Playable) mPlay).play();
                     } else {
                         System.out.println("Media not found or cannot be played!");
                     }
