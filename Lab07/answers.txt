@@ -1,0 +1,7 @@
+Mục 11 - Câu hỏi: Điều gì xảy ra nếu không cập nhật lớp Aims để bắt (catch) ngoại lệ PlayerException?
+
+Trả lời:
+Vì lớp PlayerException kế thừa trực tiếp từ java.lang.Exception (không phải RuntimeException), nên đây là một ngoại lệ kiểm tra (checked exception).
+Trong Java, bất kỳ phương thức nào gọi đến một phương thức khác có khai báo ném ra checked exception (như phương thức play() của Playable, DigitalVideoDisc, CompactDisc ném ra PlayerException) đều bắt buộc phải xử lý bằng khối lệnh try-catch hoặc khai báo throws ở chữ ký phương thức.
+Do đó, nếu không cập nhật lớp Aims để bắt (hoặc ném tiếp) PlayerException, chương trình sẽ không thể biên dịch được và trình biên dịch sẽ báo lỗi "Unhandled exception type PlayerException".
+
